@@ -25,14 +25,14 @@ if [ "$(bashio::addon.version 2>/dev/null || echo unknown)" = "dev" ]; then
             bashio::log.warning "[DEV MODE] Loading ${pkg} from ${DEV_DIR}"
             rm -rf "/app/src/${pkg}"
             mkdir -p /app/src
-            cp -r "${DEV_DIR}/src/${pkg}" "/app/src/${pkg}"
+            cp -R "${DEV_DIR}/src/${pkg}" "/app/src/${pkg}"
         fi
     done
 
     if [ -d "${DEV_DIR}/web" ]; then
         bashio::log.warning "[DEV MODE] Loading web UI from ${DEV_DIR}"
         rm -rf /app/web
-        cp -r "${DEV_DIR}/web" /app/web
+        cp -R "${DEV_DIR}/web" /app/web
     fi
 elif [ -d "${DEV_DIR}" ]; then
     bashio::log.info "Ignoring ${DEV_DIR}: dev override only applies to version dev"
